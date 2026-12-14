@@ -46,6 +46,13 @@ php artisan serve
 
 Lalu buka http://127.0.0.1:8000. Di Mac/Linux, ganti `copy` dengan `cp`.
 
+Database tidak perlu dibuat manual. Perintah `php artisan migrate:fresh --seed` otomatis membuat database SQLite
+beserta data contohnya (produk, akun demo, dan beberapa pesanan). Kalau muncul pertanyaan
+"Would you like to create it?", pilih **yes**.
+
+Untuk menjalankan lagi di lain waktu cukup `php artisan serve`. Jalankan ulang `php artisan migrate:fresh --seed`
+kalau ingin mengembalikan data ke kondisi awal.
+
 ## Akun Demo
 
 | Role | Email | Password |
