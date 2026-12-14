@@ -30,7 +30,8 @@ Dibuat dengan Laravel 13, SQLite, Tailwind CSS, Alpine.js, dan Three.js.
 
 ## Cara Menjalankan
 
-Butuh PHP 8.3, Composer, dan Node.js.
+Butuh PHP 8.3 atau lebih baru (XAMPP juga bisa), Composer, dan Node.js 20.19 atau lebih baru. Pastikan extension
+`pdo_sqlite`, `sqlite3`, `fileinfo`, dan `zip` aktif di `php.ini` (hapus tanda `;` di depannya).
 
 ```bash
 git clone https://github.com/bryandalee/binusrack.git
@@ -55,8 +56,10 @@ kalau ingin mengembalikan data ke kondisi awal.
 
 ### Kalau Ada Kendala
 
-- **"Please provide a valid cache path"**: buat folder `storage/framework/cache/data`, `storage/framework/sessions`,
-  dan `storage/framework/views`.
+- **"could not find driver"**: extension `pdo_sqlite` atau `sqlite3` belum aktif. Aktifkan di `php.ini`, lalu buka
+  terminal baru.
+- **"Please provide a valid cache path"**: biasanya terjadi kalau project disalin tanpa folder `storage`. Buat folder
+  `storage/framework/cache/data`, `storage/framework/sessions`, dan `storage/framework/views`.
 - **Upload bukti pembayaran gagal**: batas upload bawaan XAMPP 2 MB (`upload_max_filesize` di `php.ini`). Foto
   otomatis diperkecil di browser, tetapi file PDF di atas 2 MB perlu dikecilkan dulu.
 - **Ingin login admin dan pembeli bersamaan**: satu browser hanya bisa memakai satu akun per alamat. Buka admin di
@@ -66,7 +69,7 @@ kalau ingin mengembalikan data ke kondisi awal.
 
 ## Pengaturan Tambahan
 
-Bisa diubah di file `.env`:
+Bisa diubah di file `.env` (sudah tersedia di `.env.example`):
 
 | Variabel | Fungsi | Bawaan |
 |---|---|---|
@@ -79,6 +82,9 @@ Bisa diubah di file `.env`:
 |---|---|---|
 | Admin | admin@binusrack.test | password |
 | Pembeli | budi@binusrack.test | password |
+
+Login dengan akun admin langsung membuka halaman admin (`/admin`). Akun pembeli baru juga bisa dibuat lewat halaman
+Daftar.
 
 ## Struktur Folder
 
@@ -101,9 +107,14 @@ Bisa diubah di file `.env`:
 php artisan test
 ```
 
+Ada 65 test otomatis untuk alur belanja, pembayaran, halaman admin, dan kasus-kasus seperti stok habis atau tombol
+yang diklik dua kali.
+
 ## Dokumentasi
 
-Penjelasan tiap halaman website ada di [docs/Dokumentasi-BinusRack.pdf](docs/Dokumentasi-BinusRack.pdf).
+Penjelasan fitur, alur (flowchart), dan tiap halaman website ada di
+[docs/Dokumentasi-BinusRack.pdf](docs/Dokumentasi-BinusRack.pdf) (versi Word:
+[docs/Dokumentasi-BinusRack.docx](docs/Dokumentasi-BinusRack.docx)).
 
 Foto produk diambil dari Wikimedia Commons dan Flickr (lisensi Creative Commons). Sumbernya ada di halaman
 `/kredit-gambar`.
