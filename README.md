@@ -54,12 +54,16 @@ berapa ongkirnya. Kami membuat toko online yang menjawab pertanyaan itu sendiri:
 
 ## Anggota kelompok
 
-| Nama | NIM | Bagian yang dikerjakan |
-|---|---|---|
-| Bryan | _isi NIM_ | _isi_ |
-| David | _isi NIM_ | _isi_ |
-| _isi nama_ | _isi NIM_ | _isi_ |
-| _isi nama_ | _isi NIM_ | _isi_ |
+| Nama | NIM |
+|---|---|
+| Artika Nethania Joana Benedict Sompie | 2802455350 |
+| Betrand Juniko | 2802426735 |
+| Bryan Dale | 2802430146 |
+| Clark Christopher Sompie | 2802520860 |
+| David Fernando | 2802455584 |
+| Nicholas | 2802424326 |
+
+Dokumentasi singkat proyek ada di [`docs/Dokumentasi-BinusRack.pdf`](docs/Dokumentasi-BinusRack.pdf).
 
 ## Fitur
 
@@ -138,7 +142,7 @@ Beberapa contoh kasus yang sering dicoba saat pengujian:
 Yang dibutuhkan: **PHP 8.3+** (XAMPP juga bisa), **Composer**, dan **Node.js 20+**.
 
 ```bash
-git clone <url-repo-ini> binusrack
+git clone https://github.com/bryandalee/binusrack.git
 cd binusrack
 
 composer install
