@@ -1,0 +1,1 @@
+@include('errors.plain', ['code' => '429', 'title' => 'Terlalu banyak percobaan', 'message' => 'Anda mengirim terlalu banyak permintaan dalam waktu singkat. Tunggu sekitar satu menit, lalu coba lagi.'])

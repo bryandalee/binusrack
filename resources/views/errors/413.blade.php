@@ -1,0 +1,1 @@
+@include('errors.plain', ['code' => '413', 'title' => 'File terlalu besar', 'message' => 'File yang Anda kirim melebihi batas ukuran server ('.\App\Support\Input::uploadLimitLabel().'). Kecilkan atau kompres fotonya, lalu coba lagi.'])

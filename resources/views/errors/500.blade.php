@@ -1,0 +1,1 @@
+@include('errors.plain', ['code' => '500', 'title' => 'Terjadi kesalahan di server', 'message' => 'Maaf, ada gangguan saat memproses permintaan Anda. Coba lagi beberapa saat lagi, atau hubungi CS kami.'])

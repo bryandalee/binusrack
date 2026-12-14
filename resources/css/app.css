@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens BinusRack
+|--------------------------------------------------------------------------
+| primary = biru logo (#1c8ad9), accent = oranye logo (#f5940a),
+| ink = navy gelap untuk section gelap & teks utama.
+*/
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-primary-50: #eff8ff;
+    --color-primary-100: #dbeefc;
+    --color-primary-200: #bfe1fa;
+    --color-primary-300: #93cdf6;
+    --color-primary-400: #5fb1ef;
+    --color-primary-500: #1c8ad9;
+    --color-primary-600: #126fba;
+    --color-primary-700: #115a97;
+    --color-primary-800: #134c7c;
+    --color-primary-900: #154067;
+    --color-primary-950: #0e2944;
+
+    --color-accent-50: #fff8ec;
+    --color-accent-100: #ffefd2;
+    --color-accent-200: #fedba4;
+    --color-accent-300: #fdc06b;
+    --color-accent-400: #f9a532;
+    --color-accent-500: #f5940a;
+    --color-accent-600: #d97706;
+    --color-accent-700: #b45309;
+
+    --color-ink-950: #050d15;
+    --color-ink-900: #0a1622;
+    --color-ink-800: #102233;
+    --color-ink-700: #1a3148;
+    --color-ink-600: #2a4560;
+
+    --shadow-soft: 0 1px 2px rgb(10 22 34 / 0.04), 0 8px 24px -8px rgb(10 22 34 / 0.10);
+    --shadow-lift: 0 2px 4px rgb(10 22 34 / 0.04), 0 24px 48px -16px rgb(10 22 34 / 0.22);
+
+    --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-blink: blink 2.4s ease-in-out infinite;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-white text-slate-700 antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1, h2, h3, h4 {
+        @apply text-ink-900;
+        text-wrap: balance;
+    }
+
+    ::selection {
+        background: var(--color-primary-200);
+        color: var(--color-ink-900);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary-500);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-primary-600 text-white shadow-sm shadow-primary-900/20 hover:bg-primary-700 active:bg-primary-800;
+    }
+    .btn-accent {
+        @apply bg-accent-400 text-ink-950 shadow-sm shadow-accent-700/20 hover:bg-accent-300 active:bg-accent-500;
+    }
+    .btn-dark {
+        @apply bg-ink-900 text-white hover:bg-ink-700;
+    }
+    .btn-outline {
+        @apply bg-white text-ink-900 ring-1 ring-slate-300 ring-inset hover:bg-slate-50 hover:ring-slate-400;
+    }
+    .btn-ghost-light {
+        @apply text-white ring-1 ring-white/25 ring-inset hover:bg-white/10;
+    }
+    .btn-danger {
+        @apply bg-rose-600 text-white hover:bg-rose-700;
+    }
+    .btn-sm {
+        @apply gap-1.5 rounded-lg px-3.5 py-2 text-xs;
+    }
+    .btn-lg {
+        @apply px-6 py-3.5 text-base;
+    }
+
+    /* ---------- Form ---------- */
+    .form-label {
+        @apply mb-1.5 block text-sm font-semibold text-ink-800;
+    }
+    .form-input {
+        @apply block w-full rounded-xl border-0 bg-white px-4 py-2.5 text-sm text-ink-900 shadow-xs ring-1 ring-slate-300 ring-inset outline-none transition placeholder:text-slate-400 focus:ring-2 focus:ring-primary-500;
+    }
+    .form-input[aria-invalid='true'] {
+        @apply ring-rose-400 focus:ring-rose-500;
+    }
+    select.form-input {
+        @apply appearance-none bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.75rem center;
+        background-size: 1.25em 1.25em;
+    }
+    .form-error {
+        @apply mt-1.5 text-xs font-medium text-rose-600;
+    }
+    .form-hint {
+        @apply mt-1.5 text-xs text-slate-500;
+    }
+    .form-check {
+        @apply size-4 rounded border-slate-300 text-primary-600 accent-primary-600;
+    }
+
+    /* ---------- Permukaan ---------- */
+    .card {
+        @apply rounded-2xl bg-white ring-1 ring-slate-200/80;
+    }
+    .eyebrow {
+        @apply font-mono text-[11px] font-medium tracking-[0.2em] text-primary-600 uppercase;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset;
+    }
+    .link {
+        @apply font-semibold text-primary-700 underline-offset-4 hover:text-primary-800 hover:underline;
+    }
+    .kbd {
+        @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 ring-1 ring-slate-200;
+    }
+
+    /* Garis kisi ala blueprint untuk section gelap */
+    .bg-blueprint {
+        background-image:
+            linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+    .bg-grid-light {
+        background-image:
+            linear-gradient(rgb(10 22 34 / 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(10 22 34 / 0.045) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    /* Pola garis untuk slot rack kosong di kalkulator */
+    .bg-stripes {
+        background-image: repeating-linear-gradient(135deg, rgb(148 163 184 / 0.18) 0 6px, transparent 6px 12px);
+    }
+
+    /* Tabel spesifikasi */
+    .spec-table th {
+        @apply w-2/5 py-3 pr-4 text-left align-top text-sm font-medium text-slate-500;
+    }
+    .spec-table td {
+        @apply py-3 text-sm font-semibold text-ink-900;
+    }
+    .spec-table tr + tr {
+        @apply border-t border-dashed border-slate-200;
+    }
+
+    /* Tabel admin */
+    .table-admin {
+        @apply w-full text-left text-sm;
+    }
+    .table-admin thead th {
+        @apply bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-slate-500 uppercase first:rounded-l-lg last:rounded-r-lg;
+    }
+    .table-admin tbody td {
+        @apply border-b border-slate-100 px-4 py-3.5 align-middle;
+    }
+
+    /* Konten deskripsi produk */
+    .prose-product p + p {
+        @apply mt-4;
+    }
+
+    .scrollbar-none {
+        scrollbar-width: none;
+    }
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+}
