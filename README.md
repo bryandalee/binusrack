@@ -53,12 +53,47 @@ beserta data contohnya (produk, akun demo, dan beberapa pesanan). Kalau muncul p
 Untuk menjalankan lagi di lain waktu cukup `php artisan serve`. Jalankan ulang `php artisan migrate:fresh --seed`
 kalau ingin mengembalikan data ke kondisi awal.
 
+### Kalau Ada Kendala
+
+- **"Please provide a valid cache path"**: buat folder `storage/framework/cache/data`, `storage/framework/sessions`,
+  dan `storage/framework/views`.
+- **Upload bukti pembayaran gagal**: batas upload bawaan XAMPP 2 MB (`upload_max_filesize` di `php.ini`). Foto
+  otomatis diperkecil di browser, tetapi file PDF di atas 2 MB perlu dikecilkan dulu.
+- **Ingin login admin dan pembeli bersamaan**: satu browser hanya bisa memakai satu akun per alamat. Buka admin di
+  `http://127.0.0.1:8000` dan pembeli di `http://localhost:8000`, atau pakai jendela Incognito.
+- **Pesanan yang lewat batas bayar tidak batal sendiri**: jalankan `php artisan schedule:work` di terminal lain.
+  Tanpa itu, pesanan tetap dibatalkan saat halaman pesanannya dibuka.
+
+## Pengaturan Tambahan
+
+Bisa diubah di file `.env`:
+
+| Variabel | Fungsi | Bawaan |
+|---|---|---|
+| `BINUSRACK_WHATSAPP` | Nomor WhatsApp untuk tombol Chat CS (format `62812...`) | nomor contoh |
+| `PAYMENT_SIMULATION` | Menampilkan tombol Bayar Sekarang (Simulasi) untuk VA dan QRIS | `true` |
+
 ## Akun Demo
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@binusrack.test | password |
 | Pembeli | budi@binusrack.test | password |
+
+## Struktur Folder
+
+| Folder / file | Isi |
+|---|---|
+| `app/Http/Controllers/` | Controller halaman pembeli |
+| `app/Http/Controllers/Admin/` | Controller halaman admin |
+| `app/Models/` | Model `Product`, `CartItem`, `Order`, `OrderItem`, `OrderTracking`, `User`, `ContactMessage` |
+| `app/Services/ShippingCalculator.php` | Perhitungan ongkos kirim |
+| `config/binusrack.php` | Data toko, metode pembayaran, tarif kurir, dan perangkat untuk simulasi rack |
+| `database/seeders/` | Data contoh (produk, akun, pesanan) |
+| `resources/views/` | Tampilan Blade |
+| `resources/js/` | JavaScript: Alpine.js, simulasi rack 3D, animasi |
+| `tests/Feature/` | Test otomatis |
+| `docs/` | Dokumentasi, screenshot, dan flowchart |
 
 ## Testing
 
